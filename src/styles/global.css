@@ -1,0 +1,90 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:        #3b82f6;
+  --primary-dark:   #1d4ed8;
+  --primary-light:  #eff6ff;
+  --sidebar-bg:     #1e3a5f;
+  --sidebar-hover:  #2d5a8e;
+  --sidebar-active: #3b82f6;
+  --border:         #bfdbfe;
+  --bg:             #f0f7ff;
+  --text:           #1e293b;
+  --text-sub:       #64748b;
+  --white:          #ffffff;
+  --header-h:       48px;
+  --sidebar-w:      200px;
+  --chatbot-w:      300px;
+}
+
+body {
+  font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ── 공통 버튼 ── */
+.btn {
+  padding: 5px 14px; border-radius: 4px; border: none;
+  cursor: pointer; font-size: 12px; font-family: inherit;
+  transition: background 0.15s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: var(--white); color: var(--primary); border: 1px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn-sm { padding: 3px 10px; font-size: 11px; }
+
+/* ── 공통 카드 ── */
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px;
+}
+
+/* ── 공통 테이블 ── */
+.table-wrap { background: var(--white); border: 1px solid var(--border); border-radius: 6px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  background: #dbeafe; color: var(--primary-dark);
+  font-size: 12px; padding: 8px 10px; text-align: center;
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid #e0edff; }
+tbody tr:nth-child(even) { background: #f0f7ff; }
+tbody tr:hover { background: #bfdbfe44; }
+tbody td { padding: 7px 10px; text-align: center; font-size: 12px; }
+tbody td.left { text-align: left; }
+tfoot td { font-weight: 700; background: #dbeafe; color: var(--primary-dark); padding: 7px 10px; text-align: center; font-size: 12px; }
+
+/* ── 배지 ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.badge-approved { background: #dcfce7; color: #166534; }
+.badge-pending  { background: #fef9c3; color: #854d0e; }
+.badge-rejected { background: #fee2e2; color: #991b1b; }
+
+/* ── 금액 색상 ── */
+.debit  { color: #1d4ed8; font-weight: 600; }
+.credit { color: #dc2626; font-weight: 600; }
+
+/* ── 페이지 타이틀 ── */
+.page-title {
+  font-size: 15px; font-weight: 700; color: var(--primary-dark);
+  margin-bottom: 14px; padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary);
+}
+
+/* ── 검색바 ── */
+.search-bar {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 6px; padding: 10px 14px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-bottom: 12px;
+}
+.search-bar label { font-size: 12px; color: var(--text-sub); white-space: nowrap; }
+.search-bar input, .search-bar select {
+  border: 1px solid #93c5fd; border-radius: 4px;
+  padding: 4px 8px; font-size: 12px; outline: none;
+  font-family: inherit; color: var(--text);
+}
+.search-bar input:focus, .search-bar select:focus { border-color: var(--primary); }
